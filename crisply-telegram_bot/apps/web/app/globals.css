@@ -1,0 +1,207 @@
+/* =============================================================================
+   Crisply — глобальные стили
+   Палитра: Эспрессо #241E18, Крем #F2ECE0, Золото #D9A441, Карамель #C9923E
+   ============================================================================= */
+
+:root {
+  --espresso:  #241E18;
+  --cream:     #F2ECE0;
+  --gold:      #D9A441;
+  --caramel:   #C9923E;
+  --cream-dim: #E8E0CC;
+  --espresso-light: #3D3328;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--espresso);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Кнопки */
+.btn-primary {
+  background: var(--gold);
+  color: var(--espresso);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  letter-spacing: 0.5px;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--caramel);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s;
+}
+
+.btn-secondary:hover {
+  background: rgba(217, 164, 65, 0.1);
+}
+
+/* Карточки */
+.card {
+  background: var(--espresso-light);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.card-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--caramel) 100%);
+  border-radius: 16px;
+  padding: 20px;
+  color: var(--espresso);
+}
+
+/* Текст */
+.text-gold   { color: var(--gold); }
+.text-cream  { color: var(--cream); }
+.text-muted  { color: rgba(242, 236, 224, 0.5); }
+.text-sm     { font-size: 13px; }
+.text-lg     { font-size: 20px; }
+.text-xl     { font-size: 28px; }
+.fw-bold     { font-weight: 700; }
+
+/* Навигация */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--espresso-light);
+  display: flex;
+  border-top: 1px solid rgba(242, 236, 224, 0.1);
+  padding: env(safe-area-inset-bottom, 0) 0 0;
+  z-index: 100;
+}
+
+.bottom-nav button {
+  flex: 1;
+  background: none;
+  border: none;
+  color: rgba(242, 236, 224, 0.45);
+  padding: 12px 4px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s;
+}
+
+.bottom-nav button.active {
+  color: var(--gold);
+}
+
+.bottom-nav button span.icon {
+  font-size: 22px;
+}
+
+/* Бейджи тиров */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(217, 164, 65, 0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Прогресс-бар */
+.progress-bar {
+  background: rgba(242, 236, 224, 0.1);
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--caramel));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Статус par-bake */
+.status-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(242, 236, 224, 0.2);
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.25);
+}
+
+.status-dot.done {
+  background: var(--caramel);
+}
+
+/* Лоадер */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(217, 164, 65, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Адаптация для Telegram WebApp */
+body.tg-webapp {
+  background: var(--espresso);
+}
+
+/* Скролл */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(242, 236, 224, 0.2); border-radius: 2px; }
