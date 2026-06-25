@@ -10,6 +10,11 @@ const nextConfig = {
     ],
   },
   poweredByHeader: false,
+  // Не запускать API-роуты во время сборки
+  output: 'standalone',
+  experimental: {
+    missingSuspenseWithCSRBailout: false,
+  },
 }
 
 export default nextConfig
